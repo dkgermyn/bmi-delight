@@ -1,0 +1,14 @@
+services:
+  bmi-delight:
+    build: .
+    container_name: bmi-delight
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    ports:
+      - 127.0.0.1:8080:8080

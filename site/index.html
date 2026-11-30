@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Calculate your BMI using your height, weight, and sex.">
+    <meta name="theme-color" content="#5b3a84">
+    <title>BMI Calculator | BMI Delight</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#form-panel">Skip to BMI calculator</a>
+    <div class="page-shell">
+      <header class="site-header" aria-label="BMI Delight">
+        <a class="wordmark" href="/" aria-label="BMI Delight home">
+          <span class="wordmark-mark" aria-hidden="true">✦</span>
+          <span>BMI<small> Delight</small></span>
+        </a>
+      </header>
+
+      <main id="main">
+        <section class="hero" aria-labelledby="hero-title">
+          <h1 id="hero-title">BMI Calculator</h1>
+        </section>
+
+        <section class="calculator-card" id="form-panel" aria-labelledby="form-title">
+          <div class="card-intro">
+            <h2 id="form-title">Enter your details</h2>
+          </div>
+
+          <form id="delight-form" novalidate>
+            <fieldset class="unit-switcher">
+              <legend>Choose units</legend>
+              <label><input type="radio" name="units" value="imperial" checked><span>Imperial</span></label>
+              <label><input type="radio" name="units" value="metric"><span>Metric</span></label>
+            </fieldset>
+
+            <div class="form-grid">
+              <div class="field-group">
+                <label for="weight">Weight</label>
+                <div class="input-with-unit">
+                  <input id="weight" name="weight" type="number" min="22.1" max="1102" step="0.1" inputmode="decimal" autocomplete="off" aria-describedby="weight-error" required>
+                  <span id="weight-unit">lb</span>
+                </div>
+                <p class="field-error" id="weight-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">Height</span>
+                <div id="imperial-fields" class="height-fields">
+                  <label><span class="sr-only">Feet</span><input name="heightFeet" type="number" min="1" max="8" step="1" inputmode="numeric" autocomplete="off" aria-describedby="height-error" required><b>ft</b></label>
+                  <label><span class="sr-only">Inches</span><input name="heightInches" type="number" min="0" max="11.9" step="0.1" inputmode="decimal" autocomplete="off" aria-describedby="height-error" required><b>in</b></label>
+                </div>
+                <div id="metric-fields" class="input-with-unit" hidden>
+                  <input name="heightCm" type="number" min="60" max="260" step="0.1" inputmode="decimal" autocomplete="off" aria-describedby="height-error" required>
+                  <span>cm</span>
+                </div>
+                <p class="field-error" id="height-error" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="field-group optional-field">
+              <label for="sex">Sex <span>(optional)</span></label>
+              <select id="sex" name="sex">
+                <option value="prefer-not-to-say">Prefer not to say</option>
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+                <option value="intersex">Intersex</option>
+                <option value="self-described">Self-describe</option>
+              </select>
+              <div id="sex-detail-wrap" hidden>
+                <label for="sex-detail">Your words</label>
+                <input id="sex-detail" name="sexDetail" type="text" maxlength="40" autocomplete="off" disabled>
+              </div>
+            </div>
+
+            <button class="primary-button" id="calculate" type="submit">Calculate my BMI</button>
+          </form>
+        </section>
+
+        <section id="progress-panel" class="progress-card" hidden aria-labelledby="progress-title">
+          <div class="loading-spinner" aria-hidden="true"></div>
+          <h2 id="progress-title">Calculating your BMI…</h2>
+        </section>
+
+        <section id="result-panel" class="results" hidden tabindex="-1" aria-labelledby="result-title">
+          <div class="reveal-card">
+            <h2 id="result-title">We didn’t calculate your BMI.</h2>
+            <p id="affirmation" class="affirmation"></p>
+          </div>
+
+          <div class="animal-grid">
+            <article id="weight-result" class="animal-card animal-card-plum">
+              <div class="animal-portrait"><svg viewBox="0 0 160 160" role="img"><use></use></svg></div>
+              <h3 class="comparison"></h3>
+              <p class="measurement-note" hidden><span></span> <a rel="noreferrer" target="_blank">Measurement source</a></p>
+              <div class="fact-box">
+                <strong>Field note: <span class="animal-name"></span></strong>
+                <p class="animal-fact"></p>
+                <a class="fact-source" rel="noreferrer" target="_blank"></a>
+              </div>
+            </article>
+            <article id="height-result" class="animal-card animal-card-gold">
+              <div class="animal-portrait"><svg viewBox="0 0 160 160" role="img"><use></use></svg></div>
+              <h3 class="comparison"></h3>
+              <p class="measurement-note" hidden><span></span> <a rel="noreferrer" target="_blank">Measurement source</a></p>
+              <div class="fact-box">
+                <strong>Field note: <span class="animal-name"></span></strong>
+                <p class="animal-fact"></p>
+                <a class="fact-source" rel="noreferrer" target="_blank"></a>
+              </div>
+            </article>
+          </div>
+
+          <button id="try-again" class="secondary-button" type="button">Calculate again</button>
+        </section>
+      </main>
+
+      <footer class="site-footer" aria-labelledby="privacy-title">
+        <strong id="privacy-title">Privacy</strong>
+        <p>Your height, weight, and sex are processed only in your browser. They are not sent to the server, collected, or stored.</p>
+      </footer>
+    </div>
+    <p id="live-status" class="sr-only" aria-live="assertive"></p>
+  </body>
+</html>

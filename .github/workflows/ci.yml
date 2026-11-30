@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+      - run: npm test
+      - run: PYTHONPATH=. python -m unittest discover -s tests -p 'test_*.py'
+      - run: python -m compileall -q server.py tests
+      - run: docker compose config --quiet
+      - run: docker build -t bmi-delight:test .
